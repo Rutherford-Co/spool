@@ -4,6 +4,8 @@ A pro FFmpeg workstation for macOS. Every control compiles to real `ffmpeg` / `f
 
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-6D28D9?style=for-the-badge&logo=apple&logoColor=white) ![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![FFmpeg](https://img.shields.io/badge/powered%20by-FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE) [![Electron](https://img.shields.io/badge/Built%20with-Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/) [![TypeScript](https://img.shields.io/badge/Code-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![React](https://img.shields.io/badge/UI-React-087EA4?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/) [![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+
 ![Spool interface showing an A/B preview and HLS package controls](spool-UI-image.jpeg)
 
 *HLS package view · Linux preview*
