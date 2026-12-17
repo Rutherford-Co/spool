@@ -1,0 +1,71 @@
+{
+  "name": "spool",
+  "productName": "Spool",
+  "version": "1.0.0",
+  "description": "Pro FFmpeg workstation for macOS: transcode, trim, filter, mux, package.",
+  "author": "Mac Kitchin",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build && node scripts/build-main.mjs",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --mac",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:ffmpeg": "vitest run tests/integration"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "latest",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "latest",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "com.rutherford.spool",
+    "productName": "Spool",
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "darkModeSupport": true,
+      "extendInfo": {
+        "NSRequiresAquaSystemAppearance": false,
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "Media",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "public.movie",
+              "public.audio"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
