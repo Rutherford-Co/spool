@@ -2,6 +2,13 @@
 
 A pro FFmpeg workstation for macOS. Every control compiles to real `ffmpeg` / `ffprobe` arguments, shown live in the Command Dock.
 
+![macOS 12+](https://img.shields.io/badge/macOS-12%2B-6D28D9?style=for-the-badge&logo=apple&logoColor=white) ![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![FFmpeg](https://img.shields.io/badge/powered%20by-FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
+
+![Spool interface showing an A/B preview and HLS package controls](spool-UI-image.jpeg)
+
+*HLS package view · Linux preview*
+
+
 ## Run it
 
 Requirements: macOS 12+, Node 20+, and FFmpeg (`brew install ffmpeg`). Spool finds Homebrew, MacPorts and PATH installs; you can also point it at any binary under Output ▸ FFmpeg.
