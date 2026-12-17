@@ -11,7 +11,43 @@ A pro FFmpeg workstation for macOS. Every control compiles to real `ffmpeg` / `f
 *HLS package view · Linux preview*
 
 
-## Run it
+## Features
+
+**Media and inspection.** Add or drop video and audio into the media bin. Probe the container, streams, codecs and chapters with FFprobe and copy probe data as JSON.
+
+**Viewer and timeline.** Play the source, compare source and output with an A/B swipe, and use frame stepping, In/Out ranges, split markers and chapter markers. The output preview is an FFmpeg-rendered frame refreshed while paused.
+
+**Transcode and remux.** Choose a compatible container and codecs, including stream copy, H.264, HEVC, ProRes, AV1 and VP9 where available. Control quality, bitrate, two-pass or target size, frame rate and keyframes; use VideoToolbox encoders where supported.
+
+**Retime and filters.** Adjust speed, reverse or interpolate. Stack and reorder resize, crop, pad, rotate, flip, color, temperature, 3D LUT, HDR-to-SDR tone mapping, deinterlace, denoise and sharpen filters. Add image watermarks, burned subtitles or timecode.
+
+**Audio, tracks and metadata.** Set codec and sample options, loudness, gain, fades, high/low-pass filters or silence trimming. Extract or strip audio; select tracks, add external audio or subtitles, and edit language, disposition, metadata and chapters.
+
+**Specialized outputs.** Make GIFs, animated WebP, still frames, image sequences and contact sheets; package HLS or DASH renditions; split by duration, count, chapters or markers; and concatenate with lossless or re-encode modes.
+
+**Presets, queue and command.** Start with Apple ProRes, Web/Social, Broadcast, Lossless Archival, GIF/WebP or Audio Mastering presets, or save custom presets. Queue jobs, control parallelism, pause, resume or cancel and monitor progress. The Command Dock shows the generated FFmpeg command live; edit it manually, copy it or export a shell script.
+
+## Install and run
+
+Spool targets macOS 12+ and needs Node.js 20+ and FFmpeg/FFprobe. To build from source, clone this repository (access is required), install dependencies and launch:
+
+```sh
+git clone https://github.com/Rutherford-Co/spool.git
+cd spool
+brew install ffmpeg
+npm install
+npm run dev
+```
+
+The FFmpeg command above uses Homebrew; Spool also finds MacPorts and PATH installations. Choose binaries under Output > FFmpeg if needed. `npm run dev` starts Vite and Electron; `npm start` builds and launches the app instead.
+
+To package a local macOS build, run `npm run dist`. Electron Builder writes DMG and ZIP artifacts to `release/`. The default build is unsigned; signing and notarization require a configured Developer ID.
+
+## First export
+
+Add or drop media and select an item; check its streams in Probe. Choose a preset or configure Video, Audio, Filters, Tracks and Output, and set a trim range if needed. Check the preview and generated command, then choose a destination and filename. Export the selected item or add jobs to the queue and start it; monitor progress in the queue and console.
+
+## Developer commands
 
 Requirements: macOS 12+, Node 20+, and FFmpeg (`brew install ffmpeg`). Spool finds Homebrew, MacPorts and PATH installs; you can also point it at any binary under Output ▸ FFmpeg.
 
@@ -71,3 +107,4 @@ tests/           unit/ (deterministic argument output), integration/ (real ffmpe
 - Reverse shuttle (`J`) steps the playhead, since HTML video has no reverse playback.
 - Pause/resume uses `SIGSTOP`/`SIGCONT`.
 - For notarized distribution add your Developer ID to `build.mac` in `package.json`, with `hardenedRuntime` and `build/entitlements.mac.plist`.
+  
